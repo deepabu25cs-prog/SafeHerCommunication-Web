@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SafeHer Communication Test</title>
+  </head>
+  <body>
+    <h2>SafeHer Frontend Test</h2>
+
+    <button id="sendAlert">Send Test Alert</button>
+
+    <p id="result">Waiting...</p>
+
+    <script type="module">
+      import { sendEmergencyAlert } from "../frontend/communication.js";
+      import { retrySavedAlerts } from "../frontend/retry-manager.js";
+      // Retry saved alerts when the test page opens
+      retrySavedAlerts();
+
+      document
+        .getElementById("sendAlert")
+        .addEventListener("click", async () => {
+          const alert = {
+            id: "frontend-demo-001",
+            message: "Frontend test alert",
+            location: "Demo location",
+          };
+
+          const result = await sendEmergencyAlert(alert);
+
+          document.getElementById("result").textContent =
+            "Alert status: " + result.status + " | Channel: " + result.channel;
+        });
+    </script>
+  </body>
+</html>
